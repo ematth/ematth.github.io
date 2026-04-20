@@ -231,24 +231,37 @@
                     <div class="icon">🖼️</div>
                     <div class="icon-label">Ematth.dev without the Windows 2000 Desktop</div>
                 </div>
+                <div class="desktop-icon-item" data-icon="textgame" title="TextGame">
+                    <div class="icon">🎮</div>
+                    <div class="icon-label">TextGame</div>
+                </div>
+                <div class="desktop-icon-item" data-icon="pinball" title="Space Cadet Pinball">
+                    <div class="icon">🎳</div>
+                    <div class="icon-label">Space Cadet Pinball</div>
+                </div>
             </div>
         </div>
         
         <!-- Status bar -->
         <div class="status-bar">
-            <span id="status-text">6 objects</span>
+            <span id="status-text">8 objects</span>
         </div>
     </div>
     
     <script>
         // Handle sidebar navigation
         const sidebarItems = document.querySelectorAll('.sidebar-item');
-        
+
         sidebarItems.forEach(item => {
             item.addEventListener('click', () => {
                 const folder = item.dataset.folder;
-                
-                // Navigate to different explorer locations using parent window
+
+                if (folder === 'desktop') {
+                    // No-op: already on Desktop. Keep selection highlight.
+                    sidebarItems.forEach(i => i.classList.remove('selected'));
+                    item.classList.add('selected');
+                    return;
+                }
                 if (folder === 'my-documents' && window.parent && window.parent.openExplorerWindow) {
                     window.parent.openExplorerWindow('my-documents', 'My Documents', 'mydocuments.html');
                     return;
@@ -263,6 +276,23 @@
                 }
             });
         });
+
+        // Address dropdown
+        const addressDropdown = document.getElementById('address-dropdown');
+        if (addressDropdown) {
+            addressDropdown.addEventListener('change', () => {
+                const val = addressDropdown.value;
+                if (!window.parent || !window.parent.openExplorerWindow) return;
+                if (val === 'My Documents') {
+                    window.parent.openExplorerWindow('my-documents', 'My Documents', 'mydocuments.html');
+                } else if (val === 'My Network Places') {
+                    window.parent.openExplorerWindow('my-network', 'My Network Places', 'mynetwork.html');
+                } else if (val === 'Recycle Bin') {
+                    window.parent.openExplorerWindow('recycle-bin', 'Recycle Bin', 'recyclebin.html');
+                }
+                addressDropdown.value = 'Desktop';
+            });
+        }
         
         // Handle desktop icon clicks
         let selectedIcon = null;

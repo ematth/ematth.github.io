@@ -58,7 +58,8 @@
             margin-right: 4px;
         }
         
-        .address-bar select {
+        .address-bar select,
+        .address-bar input {
             flex: 1;
             height: 20px;
             border: 1px solid;
@@ -66,6 +67,7 @@
             font-family: Tahoma, Arial, sans-serif;
             font-size: 11px;
             background: white;
+            padding: 2px 4px;
         }
         
         /* Main content */
@@ -197,11 +199,7 @@
             <button class="toolbar-button" title="Up">↑</button>
             <div class="address-bar">
                 <label>Address</label>
-                <select id="address-dropdown">
-                    <option>My Documents</option>
-                    <option>Desktop</option>
-                    <option>My Computer</option>
-                </select>
+                <input type="text" id="address-dropdown" value="My Documents" readonly>
             </div>
         </div>
         
@@ -282,7 +280,10 @@
         // Load folder structure from JSON file
         let documentStructure = null;
         let currentPath = []; // Track current folder path
-        
+        let pathHistory = []; // Stack of previous paths
+        let forwardStack = []; // Stack of paths for Forward
+        let suppressHistory = false;
+
         // Load the structure with cache-busting
         fetch('documents/structure.json?t=' + Date.now())
             .then(response => response.json())
@@ -294,34 +295,63 @@
                 console.error('Error loading document structure:', error);
                 loadDefaultContent();
             });
-        
-        // Navigate to a folder path
+
+        function navigateTo(newPath) {
+            if (!suppressHistory) {
+                pathHistory.push([...currentPath]);
+                forwardStack = [];
+            }
+            currentPath = newPath;
+            displayCurrentFolder();
+        }
+
         function displayCurrentFolder() {
             let currentData = documentStructure;
-            
-            // Navigate to current path
             for (const folderName of currentPath) {
                 const folder = currentData.folders.find(f => f.name === folderName);
                 if (folder && folder.contents) {
-                    // Convert contents array to folders/files structure
                     currentData = {
                         folders: folder.contents.filter(item => item.type === 'folder'),
                         files: folder.contents.filter(item => item.type === 'file')
                     };
                 }
             }
-            
             displayDocuments(currentData);
             updateAddressBar();
         }
-        
-        // Up button navigation
+
+        const backButton = document.querySelector('.toolbar-button[title="Back"]');
+        const forwardButton = document.querySelector('.toolbar-button[title="Forward"]');
         const upButton = document.querySelector('.toolbar-button[title="Up"]');
+
+        if (backButton) {
+            backButton.addEventListener('click', () => {
+                if (pathHistory.length === 0) return;
+                forwardStack.push([...currentPath]);
+                const prev = pathHistory.pop();
+                suppressHistory = true;
+                currentPath = prev;
+                displayCurrentFolder();
+                suppressHistory = false;
+            });
+        }
+        if (forwardButton) {
+            forwardButton.addEventListener('click', () => {
+                if (forwardStack.length === 0) return;
+                pathHistory.push([...currentPath]);
+                const next = forwardStack.pop();
+                suppressHistory = true;
+                currentPath = next;
+                displayCurrentFolder();
+                suppressHistory = false;
+            });
+        }
         if (upButton) {
             upButton.addEventListener('click', () => {
                 if (currentPath.length > 0) {
-                    currentPath.pop();
-                    displayCurrentFolder();
+                    const next = [...currentPath];
+                    next.pop();
+                    navigateTo(next);
                 }
             });
         }
@@ -353,9 +383,7 @@
                 // Local navigation for My Documents
                 sidebarItems.forEach(i => i.classList.remove('selected'));
                 item.classList.add('selected');
-                addressDropdown.value = item.textContent.trim();
-                currentPath = [];
-                loadFolder(folder);
+                navigateTo([]);
             });
         });
         
@@ -375,9 +403,7 @@
                 
                 item.addEventListener('dblclick', (e) => {
                     if (item.dataset.type === 'folder') {
-                        // Navigate into the folder
-                        currentPath.push(item.dataset.folder);
-                        displayCurrentFolder();
+                        navigateTo([...currentPath, item.dataset.folder]);
                     } else if (item.dataset.openFunction) {
                         // Call parent window function with parameters if available
                         console.log('Attempting to call function:', item.dataset.openFunction);

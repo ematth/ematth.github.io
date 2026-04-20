@@ -543,3 +543,163 @@ body {
 }
 
 /* Scrollbar styling removed from main site - only in iframe content (old/style.css) */
+
+/* ---------- Modal dialogs ---------- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 20000;
+}
+
+.modal-window {
+    background: #D4D0C8;
+    border: 1px solid #000;
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    min-width: 280px;
+}
+
+.modal-window .title-bar {
+    background: #0A246A;
+    color: #fff;
+    padding: 2px 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 22px;
+    cursor: default;
+    user-select: none;
+}
+
+.modal-body {
+    padding: 14px 12px 8px 12px;
+    background: #D4D0C8;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.modal-body p {
+    margin-bottom: 6px;
+}
+
+.modal-buttons {
+    padding: 6px 10px 10px 10px;
+    background: #D4D0C8;
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.modal-button {
+    min-width: 70px;
+    height: 22px;
+    padding: 0 10px;
+    background: #D4D0C8;
+    border: 2px solid;
+    border-color: #ffffff #404040 #404040 #ffffff;
+    cursor: pointer;
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 11px;
+}
+
+.modal-button:active {
+    border-color: #404040 #ffffff #ffffff #404040;
+}
+
+.modal-button.primary {
+    font-weight: bold;
+}
+
+.modal-input {
+    height: 20px;
+    border: 1px solid;
+    border-color: #808080 #ffffff #ffffff #808080;
+    padding: 2px 4px;
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 11px;
+    background: white;
+}
+
+select.modal-input {
+    padding: 1px 2px;
+}
+
+.search-results {
+    margin-top: 10px;
+    max-height: 220px;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid;
+    border-color: #808080 #ffffff #ffffff #808080;
+}
+
+.search-result {
+    padding: 3px 6px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.search-result:hover {
+    background: #316AC5;
+    color: white;
+}
+
+.search-empty {
+    padding: 6px 8px;
+    color: #555;
+    font-style: italic;
+}
+
+/* ---------- Shutdown screen ---------- */
+.shutdown-screen {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 30000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.shutdown-text {
+    color: #FF8800;
+    font-family: "Lucida Console", Monaco, monospace;
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+/* ---------- Programs flyout ---------- */
+.programs-flyout {
+    position: fixed;
+    min-width: 200px;
+    background: #D4D0C8;
+    border: 2px solid;
+    border-color: #ffffff #404040 #404040 #ffffff;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    padding: 2px;
+    z-index: 10001;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- Settings accents ---------- */
+body[data-accent="teal"] .title-bar,
+body[data-accent="teal"] .modal-window .title-bar {
+    background: #008080;
+}
+body[data-accent="teal"] .start-menu-sidebar {
+    background: linear-gradient(180deg, #006060 0%, #00B0B0 100%);
+}
+body[data-accent="teal"] .desktop {
+    background: #1C4C5C;
+}
+
+body[data-reduce-motion="true"] * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+}

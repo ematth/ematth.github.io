@@ -62,10 +62,37 @@
   ],
   "files": [
     {
-      "name": "Welcome.html",
+      "name": "Welcome.txt",
       "icon": "📄",
       "type": "file",
       "openFunction": "openWelcomeTxt"
+    },
+    {
+      "name": "About Me.html",
+      "icon": "📄",
+      "type": "file",
+      "openFunction": "openHTMLDocument",
+      "documentId": "window-about-me",
+      "documentTitle": "About Me",
+      "documentSrc": "documents/about-me.html"
+    },
+    {
+      "name": "Example.html",
+      "icon": "📄",
+      "type": "file",
+      "openFunction": "openHTMLDocument",
+      "documentId": "window-example-doc",
+      "documentTitle": "Example Document",
+      "documentSrc": "documents/example-document.html"
+    },
+    {
+      "name": "Resume.pdf",
+      "icon": "📕",
+      "type": "file",
+      "openFunction": "openHTMLDocument",
+      "documentId": "window-resume",
+      "documentTitle": "Resume",
+      "documentSrc": "ematth.dev/assets/documents/Evan_Matthews_Resume.pdf"
     },
     {
       "name": "Updates.html",
@@ -78,4 +105,3 @@
     }
   ]
 }
-
