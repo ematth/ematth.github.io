@@ -236,7 +236,7 @@ function openIconWindow(iconType) {
             openInternetExplorerWindow();
             break;
         case 'normal-view':
-            window.location.href = 'ematth.dev/index.html';
+            window.location.href = '/';
             break;
         case 'textgame':
             window.location.href = 'https://ematth.dev/textgame';
@@ -364,7 +364,8 @@ function openRecycleBinWindow() {
     openExplorerWindow('recycle-bin', 'Recycle Bin', 'recyclebin.html');
 }
 
-const IE_HOME_URL = 'https://ematth.dev/ematth.dev';
+const IE_HOME_URL = '../index.html';
+const IE_HOME_LABEL = 'ematth.dev';
 
 function openInternetExplorerWindow() {
     let existingWindow = document.getElementById('window1');
@@ -399,7 +400,7 @@ function openInternetExplorerWindow() {
                         <button class="ie-button" id="ie-home" title="Home"><span style="font-size: 12px;">🏠</span></button>
                         <div class="ie-address-bar">
                             <label style="margin-right: 4px;">Address</label>
-                            <input type="text" id="ie-address" value="${IE_HOME_URL}" readonly>
+                            <input type="text" id="ie-address" value="${IE_HOME_LABEL}" readonly>
                         </div>
                     </div>
                     <iframe id="ie-frame" src="${IE_HOME_URL}" frameborder="0"></iframe>
@@ -1000,7 +1001,7 @@ function wireIEToolbar() {
     });
     ieHome.addEventListener('click', () => {
         ieFrame.src = IE_HOME_URL;
-        ieAddress.value = IE_HOME_URL;
+        ieAddress.value = IE_HOME_LABEL;
     });
 
     ieFrame.addEventListener('load', () => {

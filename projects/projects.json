@@ -57,7 +57,7 @@
       },
       {
         "text": "Paper",
-        "url": "../ematth.dev/assets/documents/matthews-thesis.pdf"
+        "url": "assets/documents/matthews-thesis.pdf"
       },
       {
         "text": "GitHub (a little messy... will clean up later)",
@@ -75,7 +75,7 @@
     "links": [
       {
         "text": "Final Project: Statistically Realistic Music",
-        "url": "../blog-post.html?post=composition-6-2-25"
+        "url": "blog-post.html?post=composition-6-2-25"
       },
       {
         "text": "GitHub",
@@ -107,7 +107,7 @@
     "links": [
       {
         "text": "Paper",
-        "url": "../assets/documents/cs412-report.pdf"
+        "url": "assets/documents/cs412-report.pdf"
       },
       {
         "text": "GitHub",
@@ -125,7 +125,7 @@
     "links": [
       {
         "text": "Paper",
-        "url": "../ematth.dev/assets/documents/cs543-report.pdf"
+        "url": "assets/documents/cs543-report.pdf"
       },
       {
         "text": "GitHub",
@@ -172,7 +172,7 @@
     "links": [
       {
         "text": "Paper",
-        "url": "../ematth.dev/assets/documents/cs444-report.pdf"
+        "url": "assets/documents/cs444-report.pdf"
       }
     ]
   },
@@ -187,7 +187,7 @@
     "links": [
       {
         "text": "Paper",
-        "url": "../ematth.dev/assets/documents/cs545-report.pdf"
+        "url": "assets/documents/cs545-report.pdf"
       },
       {
         "text": "GitHub",
@@ -228,7 +228,7 @@
     "links": [
       {
         "text": "Presentation",
-        "url": "../ematth.dev/assets/documents/capstone.pdf"
+        "url": "assets/documents/capstone.pdf"
       },
       {
         "text": "Advisor Page",

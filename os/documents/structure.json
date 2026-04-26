@@ -92,7 +92,7 @@
       "openFunction": "openHTMLDocument",
       "documentId": "window-resume",
       "documentTitle": "Resume",
-      "documentSrc": "ematth.dev/assets/documents/Evan_Matthews_Resume.pdf"
+      "documentSrc": "../assets/documents/Evan_Matthews_Resume.pdf"
     },
     {
       "name": "Updates.html",
