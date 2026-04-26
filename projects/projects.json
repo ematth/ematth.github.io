@@ -1,12 +1,21 @@
 [ 
   {
-    "id": "pyroomstudio",
-    "title": "PyRoomStudio: A 3D Acoustic Room Simulator",
-    "technologies": "Python, PyRoomAcoustics, PyGame, PyOpenGL",
+    "id": "seiche",
+    "title": "Seiche: A 3D Acoustic Room Simulator",
+    "technologies": "C++, Qt",
     "collaborators": "William Chen",
     "year": "February 2025 - Present",
-    "description": "An ongoing project to create a 3D room simulator for acoustic research and education. Built as a GUI wrapper for the PyRoomAcoustics library, with audio simulation and rendering functionality using PyGame and PyOpenGL. Features include real-time audio rendering, room geometry manipulation, and source/receiver placement. GitHub link will be provided soon, as we're working to make the repository open source.",
-    "links": [{"text": "GitHub (Coming soon)", "url": "#"}]
+    "description": "An ongoing project to create a 3D room simulator for acoustic research and education. Originally built as a GUI wrapper for the PyRoomAcoustics library, with audio simulation and rendering functionality using PyGame and PyOpenGL. Features include real-time audio rendering, room geometry manipulation, and source/receiver placement",
+    "links": [
+      {
+        "text": "GitHub",
+        "url": "https://github.com/seicheacoustics/seiche"
+      },
+      {
+        "text": "Website",
+        "url": "https://seicheacoustics.github.io"
+      }
+    ]
   },
   {
     "id": "mmd",
@@ -14,18 +23,10 @@
     "technologies": "Python, Jupyter Notebook, Diffusers, Transformers, PyTorch, Data Visualization",
     "collaborators": "Jay Mahajan, Jiya Patidar",
     "advisors": "Alexander Schwing", 
-    "year": "March 2025 - Present",
-    "description": "An ongoing research project exploring alignment in latent features between image and audio generative models. Originally started as a course project for CS 598 GMA: Generative Audio Models, and now being expanded into a larger research endeavor. We're working on writing a paper to submit to a conference, so documentation/code will be made public at a later date.",
+    "year": "March 2025 - April 2026",
+    "description": "Research project exploring alignment in latent features between image and audio generative models. Originally started as a course project for CS 598 GMA: Generative Audio Models, and now being expanded into a larger research endeavor. As of current day, the project has been put on hold.",
     "links": []
   },  
-  {
-    "id": "conversational-ai",
-    "title": "Untitled Stealth Conversational AI Project",
-    "collaborators": "Mark Bauer, Tyler Lee, Quinn Ouyang",
-    "year": "August 2025 - Present",
-    "description": "An ongoing stealth project focused on building a real-time conversation agent with desktop screen context. More details to come at a later date.",
-    "links": []
-  },
   {
     "id": "pips",
     "title": "Pips/Dominoes Puzzle Framework",
@@ -70,7 +71,7 @@
     "title": "Generative AI as (in) Art",
     "technologies": "ChatGPT, DALL·E 3, Midjourney, Stable Diffusion, Google Gemini",
     "advisor": "Ben Grosser",
-    "year": "January - May 2024",
+    "year": "January - May 2025",
     "description": "Course work and final project completed for ARTS 444: Generative AI as (in) Art. Explored the use of generative AI tools in the context of art-making, with a focus on ethical considerations and the implications of AI-generated content in contemporary art practices. My work culminated in the final project \"Statistically Realistic Music\", which I wrote about in the blog post linked below. ",
     "links": [
       {
