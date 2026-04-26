@@ -233,9 +233,6 @@ function openIconWindow(iconType) {
             openRecycleBinWindow();
             break;
         case 'ie':
-            openInternetExplorerWindow();
-            break;
-        case 'normal-view':
             window.location.href = '/';
             break;
         case 'textgame':

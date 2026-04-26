@@ -65,12 +65,6 @@ body {
     image-rendering: pixelated;
 }
 
-.bottom-left-icon {
-    position: absolute;
-    bottom: 40px;
-    left: 10px;
-}
-
 .icon-label {
     color: white;
     text-align: center;
