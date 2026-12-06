@@ -2,7 +2,7 @@
 
 async function loadProjects() {
     try {
-        const response = await fetch('./projects/projects.json');
+        const response = await fetch('../../projects/projects.json');
         const projects = await response.json();
         renderProjects(projects);
     } catch (error) {
@@ -66,7 +66,7 @@ function createProjectBox(project) {
     if (project.links && project.links.length > 0) {
         project.links.forEach((link, index) => {
             const linkElement = document.createElement('a');
-            linkElement.href = link.url;
+            linkElement.href = link.url.startsWith('assets/') ? `../../${link.url}` : link.url;
             linkElement.target = '_blank';
             linkElement.className = 'project-link';
             linkElement.textContent = link.text;

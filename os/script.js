@@ -361,7 +361,7 @@ function openRecycleBinWindow() {
     openExplorerWindow('recycle-bin', 'Recycle Bin', 'recyclebin.html');
 }
 
-const IE_HOME_URL = '../index.html';
+const IE_HOME_URL = '../archive/2026/index.html';
 const IE_HOME_LABEL = 'ematth.dev';
 
 function openInternetExplorerWindow() {

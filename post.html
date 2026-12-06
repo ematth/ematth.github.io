@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Writing — Evan M. Matthews</title>
+  <link rel="icon" href="favicon.ico?v=2" sizes="32x32" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="post">
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a href="index.html" class="brand-link">
+        <span id="nav-dot" class="audio-dot" aria-hidden="true"></span>
+        <span>Evan M. Matthews</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html" class="nav-link nav-home">Home</a>
+        <a href="work.html" class="nav-link">Work</a>
+        <a href="writing.html" class="nav-link" aria-current="page">Writing</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="assets/documents/Evan_Matthews_Resume.pdf" target="_blank" rel="noopener" class="nav-link nav-resume">Resume</a>
+        <button id="rd-sound" type="button" class="sound-toggle" aria-pressed="true" title="Toggle interactive audio synth">
+          <span id="rd-sound-label">Sound On</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <article class="post-shell">
+      <a href="writing.html" class="post-back editorial-link">← All writing</a>
+
+      <header id="post-header" class="post-header">
+        <h1 id="post-title" class="page-title">Loading…</h1>
+        <div id="post-date" class="post-date measure"></div>
+      </header>
+
+      <div id="post-body" class="prose"></div>
+    </article>
+  </main>
+
+  <!-- Score Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Score viewer">
+    <div class="lightbox-bar measure">
+      <span id="lb-caption"></span>
+      <div style="display: flex; gap: 1.25rem; align-items: center;">
+        <button id="lb-prev" type="button" class="editorial-link">← Prev</button>
+        <button id="lb-next" type="button" class="editorial-link">Next →</button>
+        <button id="lb-close" type="button" class="editorial-link">Close (Esc)</button>
+      </div>
+    </div>
+    <div id="lb-stage"></div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <div class="footer-group">
+        <span>© 2026 Evan M. Matthews</span>
+        <div class="footer-icons" aria-label="Resume and social profiles">
+          <a href="assets/documents/Evan_Matthews_Resume.pdf" target="_blank" rel="noopener" class="footer-icon-link" aria-label="Resume (PDF)" title="Resume (PDF)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          </a>
+          <a href="https://github.com/ematth" target="_blank" rel="noopener" class="footer-icon-link" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          </a>
+          <a href="https://linkedin.com/in/ematth" target="_blank" rel="noopener" class="footer-icon-link" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+          </a>
+          <a href="https://instagram.com/evanmatthews_" target="_blank" rel="noopener" class="footer-icon-link" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://x.com/ematth" target="_blank" rel="noopener" class="footer-icon-link" aria-label="X" title="X">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width: 14px; height: 14px;"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-versions measure">
+        <span>Versions:</span>
+        <a href="archive/2026/index.html" class="editorial-link">2026</a>
+        <a href="os/index.html" class="editorial-link">Win2000 OS</a>
+        <a href="https://ematth.dev/website-2023" target="_blank" rel="noopener" class="editorial-link">2023</a>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/post.js" defer></script>
+</body>
+</html>
